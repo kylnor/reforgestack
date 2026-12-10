@@ -2,7 +2,7 @@
 
 **Pull it off the platform. Build it for real.**
 
-Reforge Stack is an open-source 8-stage AI agent skill stack for taking slow, locked-in vibe-coded apps (Base44, Lovable, Bolt, Replit, or legacy internal web apps) and rebuilding them into fast, visual, touch-polished, self-documented production software you own.
+Reforge Stack is an open-source 8-stage AI agent skill stack for pulling slow, locked-in apps (Base44, Lovable, Bolt, Replit, or legacy internal web apps) off their platform and rebuilding them into fast, touch-friendly software you own.
 
 - Site: [reforgestack.com](https://reforgestack.com) / [elorati.com/reforgestack](https://elorati.com/reforgestack/)
 - License: MIT
@@ -33,16 +33,16 @@ Drop [`llms-full.txt`](./llms-full.txt) straight into your assistant or project 
 | **3. Visual Flowcharts** | Turn hidden conditional logic and workflows into movable-box canvases with drag-to-wire connectors, inline `+` adds, simulation tracing, and a screenshot-worthy Plain-English Flight Check. |
 | **4. Blank Page Kill** | Replace empty screens with starter recipes and 1-click clones. Add plain-English commands, local identity memory, Request Changes loops, Live Status Trackers, and outgoing webhooks. |
 | **5. Mobile Touch Polish** | Force `16px` mobile inputs (kills iOS auto-zoom), gate `:hover` to fine pointers, add tactile `:active` scale, touch-native pinch-zoom canvases with `12px` tap slop, swipe drawers, and mobile drill-downs. |
-| **6. Guides & Collaborator Diff** | Ship an in-app Help, Onboarding (starting above 0%), and Support hub plus Git-ready `HOW_TO_GUIDE.md` and `WHATS_CHANGED.md` pairing every change with its Why, verified clean by `deslop`. |
+| **6. Guides & Collaborator Diff** | Ship an in-app Help, Onboarding (starting above 0%), and Support hub plus Git-ready `HOW_TO_GUIDE.md` and `WHATS_CHANGED.md` pairing every change with its Why, run through `cutthetells`. |
 | **7. Verify & Handoff** | Run unit tests, security audits, zero-error lint, fast production build, persistent preview, and a clean private Git handoff with zero leaked secrets. |
 
 ## Recommended Companion Skills
 
-Reforge Stack runs standalone and gets even stronger when paired with:
-- [`deslop`](https://elorati.com/deslop/) for plain-English prose checks (zero AI tells, zero em dashes)
+Reforge Stack works on its own and pairs with:
+- [`cutthetells`](https://github.com/kylnor/cutthetells) (Cut the Tells) for stripping AI tells from docs and help copy without flattening voice
 - `emil-design-eng` for mobile touch engineering and motion restraint
-- `ux-copy` for crisp labels, empty states, and inline errors
+- `ux-copy` for clear labels, empty states, and inline errors
 
 ## Built by Elorati
 
-Run Reforge Stack yourself for free under the MIT license. If your team outgrew Base44, Lovable, or Bolt and wants a fixed-fee Reforge Sprint handled end to end, visit [elorati.com](https://elorati.com).
+Run Reforge Stack yourself for free under the MIT license. If your team outgrew Base44, Lovable, or Bolt and wants a fixed-fee Reforge Sprint, visit [elorati.com](https://elorati.com).

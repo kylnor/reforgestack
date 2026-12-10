@@ -1,11 +1,11 @@
 ---
 name: reforgestack
-description: Open-source 8-stage playbook to pull an existing or vibe-coded app (Base44, Lovable, Bolt, Replit, or legacy web app) off platform lock-in and rebuild it into a fast, first-principles, touch-polished, self-documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, visual direct-manipulation flowcharts, mobile touch engineering, and prose-verified guides.
+description: Open-source 8-stage playbook to pull an existing or vibe-coded app (Base44, Lovable, Bolt, Replit, or legacy web app) off platform lock-in and rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, visual direct-manipulation flowcharts, mobile touch engineering, and Cut the Tells prose checks.
 ---
 
 # Reforge Stack (v1.1)
 
-An opinionated 8-stage skill stack for taking a slow, locked-in, or over-complicated web app and turning it into a fast, clear, mobile-native product that non-technical people can use without a training call.
+An 8-stage playbook for pulling a slow, locked-in web app off its platform and rebuilding it into software non-technical teams can use without a training call.
 
 Run the stages in order. Do not skip verification gates. Read `references/checklist.md` before finishing Stage 7.
 
@@ -15,7 +15,7 @@ Load and apply these sibling skills at their designated stages when installed in
 - **Stage 2 & 3:** `frontend-design` (visual restraint, typography, layout clarity)
 - **Stage 4:** `ux-copy` (clear CTAs, empty states, inline errors)
 - **Stage 5:** `emil-design-eng` (mobile touch ergonomics, custom easing, `:active` feedback, hover gating, required `| Before | After | Why |` review table)
-- **Stage 6:** `deslop` (`deslop_scan.py --ban-emdash`, plain-English human prose, zero em dashes, zero AI tells)
+- **Stage 6:** `cutthetells` (Cut the Tells: `cutthetells_scan.py scan`, judged rewrite, `compare` fidelity check, and reader review; add `--ban-emdash` if your house style bans em dashes)
 
 ## Strict Operating Rules
 
@@ -77,7 +77,7 @@ Goal: whenever conditional logic or multi-step automation hides inside nested fo
 
 1. **Compile a pure, testable graph layer (`flowchart.js` + unit tests).** Keep graph building and layered auto-layout pure (zero React deps) so it runs in `node --test`.
 2. **Collapse linear noise.** Group consecutive plain linear steps into compact Step cards so branching decisions stand out clearly.
-3. **Make the canvas direct-manipulation, not read-only:**
+3. **Make the canvas directly editable:**
    - Draggable cards with per-item saved layout + `Fit` and `Auto-arrange` buttons.
    - Drag-to-wire connector ports (plus a `+ Branch` shortcut button) that open an inline popover to create rules on the spot.
    - Inline `+` buttons on workflow edges to insert actions right where they happen.
@@ -126,7 +126,7 @@ Goal: ship documentation inside the app and in Git that reads like a helpful hum
    - `docs/HOW_TO_GUIDE.md`
    - `docs/WHATS_CHANGED.md` (crediting the original author's preserved work and pairing every change with its practical Why)
    - Updated `README.md` linking both docs.
-3. **Prose quality gate (mandatory):** Run `deslop_scan.py scan <file> --ban-emdash` across every doc and help file until every file reports `clean - no tells flagged.` Zero em dashes, zero AI tells, short plain sentences.
+3. **Prose quality gate (mandatory):** Run all four passes of `cutthetells` (`cutthetells_scan.py scan <file>`, judged rewrite, `cutthetells_scan.py compare <original> <revised>`, and reader review; pass `--ban-emdash` when your house style bans em dashes) across every doc and help file before shipping.
 
 ---
 

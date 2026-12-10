@@ -23,7 +23,7 @@ Verify every box before calling a reforge complete.
 ## Stage 4: 10x Easier Experience
 - [ ] Blank Page Kill: starter recipes + 1-click clone replace blank creation dialogs, with working examples seeded
 - [ ] Plain-English command bar previews diffs before applying and is covered by unit tests
-- [ ] Approval/review flows support Request Changes + resume-in-same-thread (not dead-end Reject)
+- [ ] Approval/review flows support Request Changes + resume-in-same-thread instead of dead-end Reject
 - [ ] End users get a private zero-login Live Status Tracker (open loop) and local identity memory
 - [ ] Outgoing Webhook / Slack sync supports logs and 1-click retry
 
@@ -38,6 +38,6 @@ Verify every box before calling a reforge complete.
 ## Stage 6 & 7: Docs, Prose & Handoff
 - [ ] In-app `/help` hub ships Onboarding (starting above 0%), How-To Guide, Support/FAQ, Shortcuts, and What Changed
 - [ ] `docs/HOW_TO_GUIDE.md` and `docs/WHATS_CHANGED*.md` pair every change with its Why
-- [ ] `deslop_scan.py scan <file> --ban-emdash` returns `clean - no tells flagged.` on all docs and help copy
+- [ ] All docs and help copy pass `cutthetells` (clean `cutthetells_scan.py scan`, `compare` fidelity check, and reader review)
 - [ ] Full test suite, linter, and production build exit 0
 - [ ] `.gitignore` verified clean of secrets and local DB state before any `git push`
