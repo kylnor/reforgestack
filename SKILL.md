@@ -1,9 +1,9 @@
 ---
 name: app-reforge
-description: End-to-end 8-stage playbook with two starting tracks: pull a locked-in app (Base44, Lovable, Bolt, Replit) off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, 3-tier visual mental-model workflows (only adding direct-manipulation canvases when users author branching logic), desktop and mobile design engineering, and Cut the Tells prose checks.
+description: End-to-end 8-stage playbook with two starting tracks: pull a locked-in app (Base44, Lovable, Bolt, Replit) off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, 3-tier visual mental-model workflows (only adding direct-manipulation canvases when users author branching logic), desktop and mobile design engineering, Cut the Tells prose checks, and a Live Persona Verification Loop (Smoke-User Gauntlet) before sign-off.
 ---
 
-# App Reforge (v1.4)
+# App Reforge (v1.5)
 
 An 8-stage playbook with two starting tracks: pull a slow, locked-in app off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild the experience into software teams can use without a training call.
 
@@ -178,8 +178,46 @@ Goal: ship documentation inside the app and in Git that reads like a helpful hum
 
 ---
 
-## Stage 7: Verify, Live Preview, and Clean Git Handoff
+## Stage 7: Live Persona Verification Loop, Preview, and Clean Handoff
 
-1. **Green checks:** Run unit tests, security/access audits, linter (`0 errors`), and production build.
-2. **Persistent preview:** When sharing locally or over Tailscale, run the dev server under a user service (not an ephemeral shell) and verify HTTP `200`.
-3. **Clean repo handoff (only when user approves):** Audit `.gitignore` so `.env*`, `.dev.vars*`, local DBs, and build output are never staged, push to a **private** repo if client/business data is present, invite collaborators, and draft a short plain-English handoff note.
+Green unit tests and `/api/health` are not proof a real human can sign up and finish the job. Stage 7 adds a mandatory live smoke-user gauntlet right before final sign-off.
+
+### 7A. Automated Green Checks
+1. Run unit tests, static security/access audits, linter (`0 errors`), typecheck, and production build. Every check must exit `0`.
+
+### 7B. Live Persona Verification Loop (Smoke-User Gauntlet)
+Run this against the **live deployed URL** (or a staging URL wired to the real auth, email, and database stack).
+
+1. **Spawn 2 to 4 target-market persona subagents** (or isolated browser sessions when subagents are unavailable) tailored to the product's actual buyers and end users, never generic "QA tester" prompts:
+   - **Cold solo buyer on mobile (`390x844`):** lands on the root URL with zero context, signs up, confirms email, logs in, and finishes the primary job one-handed.
+   - **Skeptical agency or team owner on desktop (`1440x900`):** tests starter recipes, builder/editor flows, duplicate-email signup, wrong-password login, password reset, and invalid form states.
+   - **Zero-login end client or recipient (mobile + desktop):** opens a shared public link, approval view, form, or Live Status Tracker without an account and completes the recipient action.
+   - **Returning power user or admin *(optional 4th)*:** tests `Cmd+K`, undo/redo, draft recovery across page reload, and outbound delivery or error states.
+2. **Run the mandatory end-to-end smoke-account test** *(mark auth steps `N/A` with a 1-line reason only if the app has no accounts)*:
+   - **Fresh disposable signup:** create a disposable smoke account (a `+smoke-<timestamp>` alias, dedicated test mailbox, or provider test sink such as `delivered+smoke-<timestamp>@resend.dev`, never a real customer's address) through the public UI.
+   - **Real email delivery and confirmation:** verify the confirmation email arrives and open the real link to confirm. This catches missing custom SMTP, org-only send limits, broken redirect allowlists, and dead sender domains.
+   - **Duplicate-email and error honesty:** re-submit signup with an already-registered email and test a wrong password. Confirm the screen gives clear guidance (such as pointing to Sign in or Forgot password) instead of silently displaying a fake "Check your email" success message.
+   - **Login, session reload, and password reset:** sign in, refresh the page to confirm session persistence, sign out, and run the password-reset flow end to end.
+   - **Core job from blank state to finish:** complete the main workflow (starter recipe, edit/save, publish/send) and open any generated public or client link in an unauthenticated session.
+   - **Live mobile ergonomics (`390x844`):** confirm zero horizontal overflow, inputs at `16px` minimum (no iOS focus zoom), clean touch targets, readable dialogs, and zero sticky-header collisions on the live build.
+   - **Cleanup:** delete the disposable smoke account and test records afterward (or log exact IDs for cleanup if admin delete access is unavailable).
+3. **Safety boundary:** Never spam real people, trigger paid charges, or run destructive production mutations without owner approval. If a step cannot run because mailbox access, test credentials, or a sandbox is missing, record it as `Blocked: <missing dependency>` instead of guessing or faking a pass.
+4. **File findings in the required bug report format** (zero vague notes like "felt clunky"):
+
+   | Persona & Viewport | Step & Route | Expected vs. Actual | Exact Evidence (URL, HTTP, Console) | Severity |
+   | --- | --- | --- | --- | --- |
+   | Cold buyer (`390x844`) | Signup at `/login` | Confirmation email arrives; actual: silent success with zero email | `POST /auth/v1/signup` -> `200`, `identities: []`, console clean | `P0 Blocker` |
+
+   Severity tiers:
+   - **`P0 Blocker`:** broken signup, missing auth email, silent duplicate-email trap, broken login or password reset, missing runtime env vars, 5xx error, auth/ownership leak, or broken core user job.
+   - **`P1 Friction`:** confusing copy, dead-end screen, mobile overflow or focus zoom, broken shortcut or draft recovery, or misleading empty/error state.
+   - **`P2 Polish`:** minor spacing, alignment, motion jank, or copy nits.
+
+5. **Bounded fix-and-reverify loop (hard launch gate):**
+   - **No reforge is complete while any `P0 Blocker` remains open.**
+   - Group findings by root cause, fix every `P0` (and high-impact `P1`), rebuild/redeploy, and re-run the affected persona journeys plus a fresh smoke-account check.
+   - Cap automated fix-and-reverify cycles at **3 rounds**. If a `P0` still fails after 3 rounds (or needs owner DNS, SMTP, or secret changes), stop and deliver a `Blocked` report with exact evidence. Never downgrade a `P0` to `P1` to claim green.
+
+### 7C. Persistent Preview and Clean Git Handoff
+1. **Persistent preview:** When sharing locally or over Tailscale, run the dev server under a user service (not an ephemeral shell) and verify HTTP `200`.
+2. **Clean repo handoff (only when user approves):** Audit `.gitignore` so `.env*`, `.dev.vars*`, local DBs, and build output are never staged, push to a **private** repo if client/business data is present, invite collaborators, and draft a short plain-English handoff note.

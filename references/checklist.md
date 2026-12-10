@@ -1,4 +1,4 @@
-# App Reforge Acceptance Checklist (v1.4)
+# App Reforge Acceptance Checklist (v1.5)
 
 Verify every applicable box before calling a reforge complete. Items marked *(Conditional)* require either passing verification or an explicit `N/A` with a 1-line reason explaining why the trigger condition does not apply.
 
@@ -51,9 +51,13 @@ Verify every applicable box before calling a reforge complete. Items marked *(Co
 - [ ] Wide tables have mobile cards; split panes have mobile drill-down; zero sticky header overlap
 - [ ] Desktop and mobile reviews summarized in `| Before | After | Why |` tables
 
-## Stage 6 & 7: Docs, Prose & Handoff
+## Stage 6 & 7: Docs, Live Persona Verification & Handoff
 - [ ] In-app `/help` hub ships Onboarding (starting above 0%), How-To Guide, Support/FAQ, Shortcuts, and What Changed
 - [ ] `docs/HOW_TO_GUIDE.md` and `docs/WHATS_CHANGED*.md` pair every change with its Why
 - [ ] All docs and help copy pass `cutthetells` (clean `cutthetells_scan.py scan --ban-emdash`, `compare` fidelity check, and reader review)
-- [ ] Full test suite, linter, and production build exit 0
+- [ ] Full test suite, static security/access audit, linter, typecheck, and production build exit 0
+- [ ] Live Persona Verification Loop (Smoke-User Gauntlet) executed against the live or staging URL with 2 to 4 target-market personas (covering mobile `390x844`, desktop `1440x900`, and zero-login public/client links where applicable)
+- [ ] *(Conditional: apps with accounts; otherwise N/A)* Disposable smoke-account test verified real signup, email delivery and confirmation, honest duplicate-email and wrong-password handling, login reload persistence, and password reset, with smoke data cleaned up afterward
+- [ ] Core user job verified end to end from blank state to finished output on live desktop and mobile viewports (zero horizontal overflow, zero iOS focus zoom)
+- [ ] Every finding logged in the structured report (`Persona & Viewport`, `Step & Route`, `Expected vs. Actual`, `Exact Evidence`, `Severity`) and bounded fix-and-reverify loop (max 3 rounds) closed with **0 open `P0 Blocker` items**
 - [ ] `.gitignore` verified clean of secrets and local DB state before any `git push`
