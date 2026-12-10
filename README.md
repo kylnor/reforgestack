@@ -1,3 +1,11 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./mark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./mark-light.svg">
+    <img alt="Reforge Stack" src="./mark-light.svg" width="48" height="48">
+  </picture>
+</p>
+
 # Reforge Stack
 
 **Pull it off the platform. Build it for real.**
