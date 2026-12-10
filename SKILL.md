@@ -1,13 +1,13 @@
 ---
 name: app-reforge
-description: End-to-end 8-stage playbook with two starting tracks: pull a locked-in app (Base44, Lovable, Bolt, Replit) off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, visual direct-manipulation flowcharts, desktop and mobile design engineering, and Cut the Tells prose checks.
+description: End-to-end 8-stage playbook with two starting tracks: pull a locked-in app (Base44, Lovable, Bolt, Replit) off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, 3-tier visual mental-model workflows (only adding direct-manipulation canvases when users author branching logic), desktop and mobile design engineering, and Cut the Tells prose checks.
 ---
 
-# App Reforge (v1.3)
+# App Reforge (v1.4)
 
 An 8-stage playbook with two starting tracks: pull a slow, locked-in app off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild the experience into software teams can use without a training call.
 
-Run the stages in order. Do not skip verification gates. Read `references/checklist.md` before finishing Stage 7.
+Run the stages in order. Do not skip verification gates. Read `references/checklist.md` before finishing Stage 7. Where a stage lists a **Trigger condition**, apply it only when the app actually meets that condition; otherwise mark it `N/A` with a 1-line reason instead of bolting on unused chrome.
 
 ## Composed Skills
 
@@ -95,34 +95,50 @@ Goal: simplify the workspace around the 3 to 4 real jobs users actually do.
 
 ---
 
-## Stage 3: Visual Direct Manipulation and the Screenshot Artifact
+## Stage 3: Make Complicated Workflows Visual (3-Tier Mental Model + Screenshot Artifact)
 
-Goal: whenever conditional logic or multi-step automation hides inside nested forms, make it a movable-box flowchart, and ensure the app produces at least one screenshot-worthy visual.
+Goal: do **not** invent a workflow builder for every tool. Instead, whenever an app has a complicated, multi-step, or branching workflow that forces humans to hold hidden rules in their heads, turn that workflow into a visual one built for human brains, and ensure the app ships at least one screenshot-worthy visual.
 
-1. **Compile a pure, testable graph layer (`flowchart.js` + unit tests).** Keep graph building and layered auto-layout pure (zero React deps) so it runs in `node --test`.
-2. **Collapse linear noise.** Group consecutive plain linear steps into compact Step cards so branching decisions stand out clearly.
-3. **Make the canvas directly editable:**
-   - Draggable cards with per-item saved layout + `Fit` and `Auto-arrange` buttons.
-   - Drag-to-wire connector ports (plus a `+ Branch` shortcut button) that open an inline popover to create rules on the spot.
-   - Inline `+` buttons on workflow edges to insert actions right where they happen.
-   - Clicking a card opens only that card's focused inspector on the right.
-4. **Add live simulation and Plain-English Flight Check.** Let users pick sample answers or outcomes to animate the active path, and render a numbered plain-English summary of everything that will fire (plus missing-config warnings).
-5. **Ship a Screenshot Artifact.** Design at least one crisp visual surface (workflow chart, Flight Check card, or executive decision/status card) clean enough to screenshot straight into Slack, text, or a leadership update.
+First pick the app's workflow tier and state it explicitly before building:
+
+### Tier 0: Simple Linear Tool (No branching, 3 or fewer obvious steps)
+- **Trigger:** The primary flow is already self-evident on screen (e.g., upload -> process -> download, simple directory, or single-form utility).
+- **Action:** Skip flowcharts and graph code completely. Mark flowchart checklist items `N/A` with a 1-line reason, and focus on a crisp **Screenshot Artifact** (executive summary card, status card, or export preview) if one helps sharing.
+
+### Tier 1: Fixed Non-Obvious Lifecycle (Compliance, billing, delivery, or approval rules)
+- **Trigger:** The app follows fixed multi-step rules, delays, alerts, or state transitions that users currently have to piece together across multiple settings or status pages, **without** authoring custom branches themselves.
+- **Action:** Build a clean **Visual Explainer + Live Scenario Preview** (interactive step diagram where clicking a scenario like "2-star private note" or "opt-out" highlights the exact active path) paired with a numbered **Plain-English Flight Check** (plus missing-config warnings).
+- **Restraint:** Do **not** build a draggable node canvas, drag-to-wire ports, or custom coordinate persistence when users are not authoring the graph. Keep the visual readable on mobile and desktop without pan/zoom friction, and let admins jump to or edit live rule parameters inline where appropriate.
+
+### Tier 2: User-Authored Branching, Rules, or Multi-Step Automation
+- **Trigger:** Users actually create, edit, or rewire conditional branches, triggers, routing rules, form logic, drip sequences, or approval chains that currently hide inside nested forms or tables.
+- **Action:** Build a full **Direct-Manipulation Visual Canvas**:
+  1. **Compile a pure, testable graph layer (`flowchart.js` / `workflow-graph.ts` + unit tests).** Keep graph building and layered auto-layout pure (zero React deps) so it runs in `node --test` or Vitest.
+  2. **Collapse linear noise.** Group consecutive plain linear steps into compact Step cards so branching decisions stand out clearly.
+  3. **Make the canvas directly editable:**
+     - Draggable cards with per-item saved layout + `Fit` and `Auto-arrange` buttons.
+     - Drag-to-wire connector ports (plus a `+ Branch` shortcut button) that open an inline popover to create rules on the spot.
+     - Inline `+` buttons on workflow edges to insert actions right where they happen.
+     - Clicking a card opens only that card's focused inspector on the right.
+  4. **Add live simulation and Plain-English Flight Check.** Let users pick sample answers or outcomes to animate the active path, and render a numbered plain-English summary of everything that will fire (plus missing-config warnings).
+
+### Every Tier: Ship a Screenshot Artifact
+- Design at least one crisp visual surface (workflow explainer/chart, Flight Check card, or executive decision/status card) clean enough to screenshot straight into Slack, text, or a leadership update.
 
 ---
 
 ## Stage 4: Make It 10x Easier (Blank Page Kill + Closed Loops)
 
-Goal: kill blank states, start users above 0%, and close broken operational loops.
+Goal: kill blank states, start users above 0%, and close broken operational loops. Every feature below must earn its place; skip any conditional item with a 1-line `N/A` reason when it does not fit the product.
 
-1. **Blank Page Kill (starter recipes + 1-click clone).** Never drop users into an empty canvas. Provide 3 to 4 pre-wired domain recipes plus a 1-click clone picker, and seed realistic working examples locally.
-2. **Plain-English command bar.** Add a deterministic local command parser (`nl-commands.js` + tests) that previews exact diffs before applying common edits.
+1. **Blank Page Kill (starter recipes + 1-click clone).** Never drop users into an empty canvas or blank multi-field builder. Provide 2 to 4 pre-wired domain recipes/presets (or a 1-click clone picker) and seed realistic working examples locally.
+2. **Plain-English command bar (Trigger: repetitive multi-field creation, filtering, or rule edits).** When users repeatedly enter structured requests, filters, or rule tweaks, add a deterministic local command parser (`nl-commands` + tests) that previews exact `Before -> After` diffs before applying. *Skip (`N/A`) on simple single-purpose tools with only 1 to 2 buttons.*
 3. **Start above 0% and remove end-user friction:**
-   - Remember user identity fields locally across submissions (with a clear "Not you? Clear" escape hatch) plus draft autosave and URL prefill.
+   - Remember user identity or active drafts locally (with a clear "Not you? Clear" or "Clear draft" escape hatch) plus URL prefill where appropriate.
    - Put an **At-a-Glance Executive Summary Card** at the top of approval/review pages for 5-second mobile decisions.
-   - Replace binary Approve/Decline dead-ends with a **Request Changes** loop that re-opens the submission inline and resumes the same thread on resubmit.
-   - Give every submission a private zero-login **Live Status Tracker** (`/s/<token>`) showing live milestone progress (open loop) so end users stop pinging staff for updates.
-4. **Open integration edge.** Add outgoing Webhook / Slack / Teams sync nodes with delivery logs and 1-click Retry in the inbox.
+   - *Trigger (approval/review loops):* Replace binary Approve/Decline dead-ends with a **Request Changes** or structured follow-up loop that keeps the thread intact.
+   - *Trigger (async submissions/requests):* Give end users a private zero-login **Live Status Tracker** (`/status/<token>` or `/s/<token>`) showing live milestone progress so they stop pinging staff for updates.
+4. **Open integration edge (Trigger: apps that sync outward to external systems or team channels).** When the app already sends webhooks or notifications to Slack, Teams, CRMs, or email providers, surface delivery logs, honest failure states, and safe 1-click Retry or inspection in the workspace. *Skip (`N/A`) on standalone tools with no outbound integration surface.*
 
 ---
 
@@ -140,7 +156,7 @@ Run the full desktop and mobile audit using `emil-design-eng` (reporting results
 ### Mobile Touch Ergonomics
 6. **Kill iOS Safari input auto-zoom:** Force `font-size: 16px` on `input, select, textarea` under `768px`, add `viewport-fit=cover`, and set `touch-action: manipulation` on interactive controls.
 7. **Gate hover and add press feedback:** Wrap `:hover` rules in `@media (hover: hover) and (pointer: fine)` and add `:active { transform: scale(0.97) }` with `140-160ms cubic-bezier(0.23, 1, 0.32, 1)`.
-8. **Touch-native canvas gestures:** Set `touch-action: none` on interactive canvases, track active `pointerId` for multi-touch protection, support two-finger pinch-to-zoom, and use `12px` touch tap slop so finger taps never misfire as drags.
+8. **Touch-native canvas gestures (Tier 2 canvases only):** When a Tier 2 interactive canvas is present, set `touch-action: none`, track active `pointerId` for multi-touch protection, support two-finger pinch-to-zoom, and use `12px` touch tap slop so finger taps never misfire as drags.
 9. **Responsive mobile patterns:** Swap wide tables for touch-friendly mobile cards (`md:hidden`), turn split panes into true tap-to-open drill-downs with a Back bar, scope sub-headers so they never collide with the mobile top bar, disable HTML5 `draggable` on coarse pointers, and add a velocity swipe-to-dismiss mobile drawer (`velocity > 0.11`).
 10. **Respect `prefers-reduced-motion`** on both desktop and mobile by preserving opacity/color feedback while removing position/scale motion.
 

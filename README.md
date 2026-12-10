@@ -6,60 +6,120 @@
   </picture>
 </p>
 
-# Reforge Stack
+# Reforge Stack (v1.4)
 
-**Pull it off the platform, or cut the bloat in place. Build it for real.**
+**Turn a slow, bloated, or locked-in app into fast, touch-friendly software your team can use without a training call.**
 
-Reforge Stack (v1.3) is an open-source 8-stage AI agent skill stack with two starting tracks:
-- **Track A: Escape & Rebuild.** Pull a slow, locked-in app off Base44, Lovable, Bolt, Replit, or Bubble onto infrastructure you own.
-- **Track B: Cut Bloat In-Place.** Keep your owned production stack (Next.js, Supabase, Postgres, Rails, Stripe, Vercel) while stripping dead packages, splitting god-files, hardening every API route, and rebuilding the UX.
+Reforge Stack is a free, MIT-licensed 8-stage skill playbook for Claude Code, Codex, Antigravity, and any AI coding agent. It reads your repo, picks the right starting track, preserves your working business rules, and stops your agent from bolting on bloated features your app does not need.
 
-Both tracks converge at Stage 2 and finish with fast, touch-friendly software teams can use without a training call.
+Works on Base44, Lovable, Bolt, Replit, and Bubble escapes (Track A) or owned production codebases like Next.js, Supabase, Postgres, Rails, Django, Cloudflare, Stripe, and Vercel (Track B).
 
-- Site: [reforgestack.com](https://reforgestack.com) / [elorati.com/reforgestack](https://elorati.com/reforgestack/)
-- License: MIT
-- Works with: Claude Code, Codex, Antigravity, and any agent that reads `SKILL.md`
+---
 
-## Install
+## Why "clean up this app" prompts backfire
 
-### Claude Code
+Tell an AI coding agent to modernize a working app without guardrails and three things happen fast:
+
+1. It rewrites healthy backend logic and breaks passing domain rules just to feel productive.
+2. It gives vague UX advice ("simplify navigation") instead of naming the exact screen, button, and word causing drop-off.
+3. It bolts on generic extras (draggable flowcharts on a simple tool, fake webhook screens on a standalone app, or stiff AI-written help docs).
+
+Reforge Stack locks the agent into 8 ordered stages with hard verification gates and explicit skip rules.
+
+---
+
+## Install and run Stage 0 (zero code changed first)
+
+Pick your agent, install the skill, and run Stage 0 first. Your agent audits the app and tells you whether you are Track A or Track B before editing a single file.
+
+**Claude Code**
 ```bash
 git clone https://github.com/kylnor/reforgestack.git ~/.claude/skills/reforgestack
 ```
 
-### Codex
+**Codex**
 ```bash
 git clone https://github.com/kylnor/reforgestack.git ~/.agents/skills/reforgestack
 ```
 
-### Single-file (any AI)
+**Any other AI (single-file context)**
 Drop [`llms-full.txt`](./llms-full.txt) straight into your assistant or project instructions.
 
-Then paste one line into your agent inside your repo:
+**Run this prompt inside your repo:**
 ```text
 Run app-reforge Stage 0 on this repo. Tell me whether we are Track A or Track B before changing any code.
 ```
 
-## What the 8 Stages Do
+**What happens next:**
+1. Your agent runs the 5-Second Blind Test and names the exact friction point, drop-off moment, and biggest leak on Screen #1.
+2. You confirm the track (Track A Escape or Track B In-Place) and the workflow tier (Tier 0, Tier 1, or Tier 2).
+3. Your agent executes Stages 1 through 7 in order, checking every applicable box in [`references/checklist.md`](./references/checklist.md) before finishing.
 
-| Stage | Goal |
+---
+
+## Two starting tracks that protect what already works
+
+- **Track A: Escape & Rebuild.** For slow or locked-in apps built on Base44, Lovable, Bolt, Replit, or Bubble. Strips platform SDKs, moves storage to Cloudflare Workers + D1 + R2 + Cron (or your chosen stack), batches SQL reads, compiles hot paths, and locks down every server endpoint.
+- **Track B: Cut Bloat In-Place.** For owned production stacks (Next.js, Supabase, Postgres, Rails, Django, Cloudflare, Stripe, Vercel). Keeps your working database, auth, billing, and passing domain tests intact while deleting dead packages, splitting 800+ line monoliths, trimming query/payload drag, and adding static endpoint auth audits.
+
+Both tracks meet at Stage 2.
+
+---
+
+## New in v1.4: Visual workflows built for human brains (not forced on every tool)
+
+Simple tools should never get a fake flowchart builder bolted on. When an app has complicated rules, delays, or branching logic hidden across settings screens, Stage 3 turns that workflow into a visual one built for human brains.
+
+Stage 3 now enforces a **3-Tier Visual Mental Model** before writing a single line of diagram code:
+
+- **Tier 0 (Simple linear tool, 3 or fewer obvious steps):** Skip flowcharts completely. Mark canvas items `N/A` and ship a clean Screenshot Artifact if sharing helps.
+- **Tier 1 (Fixed non-obvious lifecycle like compliance, billing, delivery, or approvals):** Build a clean Visual Explainer with a Live Scenario Preview and a numbered Plain-English Flight Check. No draggable boxes, no pan/zoom canvas friction.
+- **Tier 2 (User-authored branching, rules, or multi-step automation):** Build the full direct-manipulation canvas with a pure unit-tested graph compiler, auto-layout, draggable cards, drag-to-wire / inline `+` inserts, simulation tracing, and Flight Check.
+
+Stage 4 adds the same discipline: plain-English command bars (with Before/After diff previews), Request Changes loops, zero-login Live Status Trackers, and outbound Webhook/Slack logs all carry explicit **Trigger conditions**. If your product does not need one, your agent marks it `N/A` with a 1-line reason instead of padding the UI.
+
+---
+
+## What all 8 stages deliver
+
+| Stage | Outcome |
 | --- | --- |
-| **0. 5-Second Blind Test** | Inspect Screen #1 as an impatient stranger. Name the 50ms gut verdict, 2-second friction point, drop-off moment, and #1 biggest leak before touching code. |
-| **1. Two-Track Cleanup** | **Track A (Escape):** strip platform SDKs, move to Workers/D1/R2/Cron, batch SQL reads, compile hot paths. **Track B (In-Place):** keep your working stack, drop dead packages, split 800+ line monoliths, fix payload/query drag, and lock down every API route with static auth audits. |
-| **2. 4-Slot Cut List** | List every competing click per screen and cut until one clear next step wins. Collapse bloated tabs into 3 clear verbs, merge duplicate libraries, and add `Cmd+K` and Undo/Redo. |
-| **3. Visual Flowcharts** | Turn hidden conditional logic and workflows into movable-box canvases with drag-to-wire connectors, inline `+` adds, simulation tracing, and a screenshot-worthy Plain-English Flight Check. |
-| **4. Blank Page Kill** | Replace empty screens with starter recipes and 1-click clones. Add plain-English commands, local identity memory, Request Changes loops, Live Status Trackers, and outgoing webhooks. |
-| **5. Desktop & Mobile Polish** | Kill `transition-all` and slow animations, add origin-aware popovers, instant tooltips, `16px` mobile inputs (kills iOS auto-zoom), hover gating, tactile `:active` scale, pinch-zoom canvases with `12px` tap slop, swipe drawers, and mobile drill-downs. |
-| **6. Guides & Collaborator Diff** | Ship an in-app Help, Onboarding (starting above 0%), and Support hub plus Git-ready `HOW_TO_GUIDE.md` and `WHATS_CHANGED.md` pairing every change with its Why, run through `cutthetells`. |
-| **7. Verify & Handoff** | Run unit tests, security audits, zero-error lint, fast production build, persistent preview, and a clean private Git handoff with zero leaked secrets. |
+| **0. 5-Second Blind Test** | Names the 50ms gut verdict, 2-second friction point, drop-off moment, and #1 biggest leak citing exact UI labels before editing code. |
+| **1. Two-Track Cleanup** | Escapes proprietary lock-in (Track A) or cuts monolith/package/query bloat in place (Track B), and adds a static auth and ownership audit test for every private route. |
+| **2. 4-Slot Cut List** | Cuts competing clicks down to one obvious next step per screen, groups nav by user job, merges duplicate libraries, and adds `Cmd+K`, Undo/Redo, and `j`/`k` queue nav. |
+| **3. 3-Tier Visual Workflows** | Picks Tier 0, Tier 1, or Tier 2 explicitly, makes complicated lifecycles or branching rules visual with live scenario previews and a Plain-English Flight Check, and ships a screenshot-worthy artifact. |
+| **4. Blank Page Kill** | Replaces blank screens with starter recipes and 1-click clones, preserves user drafts locally, puts a 5-second Executive Summary Card atop review pages, and adds conditional power loops only where triggered. |
+| **5. Desktop & Mobile Craft** | Runs `emil-design-eng`: kills `transition-all` and slow animations, enforces `16px` mobile inputs below `768px` (zero iOS focus zoom), gates hover to fine pointers, adds `:active` `scale(0.97)`, instant adjacent tooltips, mobile cards/drill-downs, swipe drawers, and reports every fix in a `Before / After / Why` table. |
+| **6. Guides & Collaborator Diff** | Ships an in-app `/help` hub (Onboarding starting above 0%, FAQ, Shortcuts, What Changed) plus Git-ready `HOW_TO_GUIDE.md` and `WHATS_CHANGED.md`, run through all 4 passes of `cutthetells`. |
+| **7. Verify & Handoff** | Exits 0 on unit tests, security audits, linter, and production build, checks `.gitignore` for leaked secrets, and delivers a clean private repo handoff. |
 
-## Recommended Companion Skills
+---
 
-Reforge Stack works on its own and pairs with:
-- [`cutthetells`](https://github.com/kylnor/cutthetells) (Cut the Tells) for stripping AI tells from docs and help copy without flattening voice
-- `emil-design-eng` for desktop interaction craft, mobile touch engineering, and motion restraint
-- `ux-copy` for clear labels, empty states, and inline errors
+## Built for / Not for
 
-## Built by Elorati
+**Built for:**
+- Teams stuck on Base44, Lovable, Bolt, Replit, or Bubble who want real ownership and sub-second loads.
+- Founders and leads with a live Next.js, Supabase, Postgres, Rails, or Django app that works underneath but feels heavy, cluttered, or fragile on mobile.
 
-Run Reforge Stack yourself for free under the MIT license. If your team outgrew Base44, Lovable, or Bolt, or needs a bloated production app rescued fast, visit [elorati.com](https://elorati.com) for a fixed-fee Reforge Sprint.
+**Not for:**
+- Blank-page prototypes with no working domain logic or real users yet.
+- One-prompt "rewrite everything without tests" requests. Stage 0 and the verification checklist are mandatory.
+
+---
+
+## Companion skills
+
+Reforge Stack runs standalone and pairs cleanly with:
+- [`cutthetells`](https://github.com/kylnor/cutthetells): 4-pass AI-tell scanner, judged rewrite, factual `compare` guard, and reader review for docs and help copy
+- `emil-design-eng`: desktop interaction craft, mobile touch ergonomics, and motion restraint
+- `ux-copy`: clear button labels, empty states, and inline errors
+- `frontend-design` / `gemini-frontend-design`: visual hierarchy and typographic restraint
+
+---
+
+## Run it free (or have Elorati run a sprint for you)
+
+Reforge Stack is open source under the MIT license. Clone it above and run Stage 0 on your repo today.
+
+- Site: [reforgestack.com](https://reforgestack.com) / [elorati.com/reforgestack](https://elorati.com/reforgestack/)
+- Need a team to escape Base44, Lovable, or Bolt, or rescue a bloated production app on a fixed fee? Visit [elorati.com](https://elorati.com) for a Reforge Sprint.

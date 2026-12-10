@@ -1,6 +1,6 @@
-# App Reforge Acceptance Checklist (v1.3)
+# App Reforge Acceptance Checklist (v1.4)
 
-Verify every box before calling a reforge complete.
+Verify every applicable box before calling a reforge complete. Items marked *(Conditional)* require either passing verification or an explicit `N/A` with a 1-line reason explaining why the trigger condition does not apply.
 
 ## Stage 0: 5-Second Blind Test
 - [ ] Starting track selected explicitly: **Track A (Escape & Rebuild)** or **Track B (Cut Bloat In-Place)**
@@ -22,21 +22,22 @@ Verify every box before calling a reforge complete.
 - [ ] Static security audit test verifies every private endpoint checks auth + ownership; unpriced/unguarded edges surfaced
 - [ ] Live production health and schema parity verified before UI overhaul
 
-## Stage 2 & 3: Architecture, Cut List & Flowcharts
+## Stage 2 & 3: Architecture, Cut List & Visual Mental Model
 - [ ] Explicit Cut List executed so primary screens respect the 4-slot choice limit with one clear next action
 - [ ] Top-level workspace nav grouped by user job; duplicate tabs/libraries merged
 - [ ] Global `Cmd+K` quick jump works across primary records and routes
 - [ ] Undo/Redo (`Cmd+Z` / `Cmd+Shift+Z`) + local auto-draft recovery active in primary editors
-- [ ] Pure graph compiler and auto-layout covered by unit tests
-- [ ] Flowchart supports drag-to-arrange, drag-to-wire or inline `+` adds, simulation tracing, and Plain-English Flight Check
+- [ ] Workflow tier selected explicitly: **Tier 0** (simple linear, skip flowchart), **Tier 1** (fixed non-obvious lifecycle -> visual explainer + scenario preview + Flight Check, no draggable canvas), or **Tier 2** (user-authored branching/automation -> full direct-manipulation canvas)
+- [ ] *(Tier 1 & Tier 2)* Visual workflow model + live scenario simulation + Plain-English Flight Check covered by unit tests
+- [ ] *(Tier 2 only; otherwise N/A)* Draggable canvas supports drag-to-arrange, drag-to-wire or inline `+` adds, and pure auto-layout
 - [ ] At least one Screenshot Artifact surface designed cleanly for sharing
 
 ## Stage 4: 10x Easier Experience
-- [ ] Blank Page Kill: starter recipes + 1-click clone replace blank creation dialogs, with working examples seeded
-- [ ] Plain-English command bar previews diffs before applying and is covered by unit tests
-- [ ] Approval/review flows support Request Changes + resume-in-same-thread instead of dead-end Reject
-- [ ] End users get a private zero-login Live Status Tracker (open loop) and local identity memory
-- [ ] Outgoing Webhook / Slack sync supports logs and 1-click retry
+- [ ] Blank Page Kill: starter recipes/presets or 1-click clone replace blank creation dialogs, with working examples seeded
+- [ ] *(Conditional: repetitive multi-field creation or rule tweaks)* Plain-English command bar previews exact `Before -> After` diffs before applying and is covered by unit tests
+- [ ] *(Conditional: approval/review workflows)* Support Request Changes / structured follow-up loop instead of dead-end Reject, with an At-a-Glance Executive Summary Card
+- [ ] *(Conditional: async end-user submissions)* End users get a private zero-login Live Status Tracker (open loop) and local draft/identity memory with clear escape hatch
+- [ ] *(Conditional: apps with outbound integrations/messaging)* Delivery logs, honest failure states, and safe 1-click retry or inspection are surfaced in the workspace
 
 ## Stage 5: Desktop and Mobile (`emil-design-eng`)
 - [ ] Zero `transition-all` or `>300ms` UI transitions on primary desktop controls; custom `--ease-out` with faster exit timings
@@ -46,7 +47,7 @@ Verify every box before calling a reforge complete.
 - [ ] Inputs/selects/textareas render at `16px` below `768px` (zero iOS focus zoom)
 - [ ] Hover rules gated behind `@media (hover: hover) and (pointer: fine)`
 - [ ] Pressable controls have `:active { transform: scale(0.97) }` with `--ease-out`
-- [ ] Canvases use `touch-action: none`, multi-touch guard, pinch-zoom, and `12px` touch tap slop
+- [ ] *(Tier 2 canvases only; otherwise N/A)* Canvases use `touch-action: none`, multi-touch guard, pinch-zoom, and `12px` touch tap slop
 - [ ] Wide tables have mobile cards; split panes have mobile drill-down; zero sticky header overlap
 - [ ] Desktop and mobile reviews summarized in `| Before | After | Why |` tables
 
