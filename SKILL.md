@@ -1,21 +1,21 @@
 ---
-name: reforgestack
-description: Open-source 8-stage playbook to pull an existing or vibe-coded app (Base44, Lovable, Bolt, Replit, or legacy web app) off platform lock-in and rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, visual direct-manipulation flowcharts, mobile touch engineering, and Cut the Tells prose checks.
+name: app-reforge
+description: End-to-end 8-stage playbook with two starting tracks: pull a locked-in app (Base44, Lovable, Bolt, Replit) off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild it into a fast, touch-friendly, documented production app. Includes a 5-Second Blind Test, 4-slot Cut List, visual direct-manipulation flowcharts, desktop and mobile design engineering, and Cut the Tells prose checks.
 ---
 
-# Reforge Stack (v1.1)
+# App Reforge (v1.3)
 
-An 8-stage playbook for pulling a slow, locked-in web app off its platform and rebuilding it into software non-technical teams can use without a training call.
+An 8-stage playbook with two starting tracks: pull a slow, locked-in app off its platform (Track A) or cut bloat inside an existing owned codebase (Track B), then rebuild the experience into software teams can use without a training call.
 
 Run the stages in order. Do not skip verification gates. Read `references/checklist.md` before finishing Stage 7.
 
-## Composed Skills (Optional)
+## Composed Skills
 
-Load and apply these sibling skills at their designated stages when installed in your harness:
-- **Stage 2 & 3:** `frontend-design` (visual restraint, typography, layout clarity)
+Load and apply these sibling skills at their designated stages (when installed in your harness):
+- **Stage 2 & 3:** `frontend-design` or `gemini-frontend-design` (visual restraint, typography, layout clarity)
 - **Stage 4:** `ux-copy` (clear CTAs, empty states, inline errors)
-- **Stage 5:** `emil-design-eng` (mobile touch ergonomics, custom easing, `:active` feedback, hover gating, required `| Before | After | Why |` review table)
-- **Stage 6:** `cutthetells` (Cut the Tells: `cutthetells_scan.py scan`, judged rewrite, `compare` fidelity check, and reader review; add `--ban-emdash` if your house style bans em dashes)
+- **Stage 5:** `emil-design-eng` (desktop interaction craft plus mobile touch ergonomics, custom easing, origin-aware popovers, instant adjacent tooltips, `:active` feedback, hover gating, required `| Before | After | Why |` review table)
+- **Stage 6:** `cutthetells` (all 4 passes: `cutthetells_scan.py scan --ban-emdash`, judged rewrite, `compare` fidelity check, and reader review) and `kyleizer`
 
 ## Strict Operating Rules
 
@@ -23,12 +23,21 @@ Load and apply these sibling skills at their designated stages when installed in
 - **Preserve domain truth.** Keep real business rules, security boundaries, data integrations, and passing domain tests from the source app. Never throw away working business logic just to rewrite code.
 - **Calm predictability over consumer gimmicks.** Skip variable-reward dopamine loops and artificial daily streaks in business or operations software. Build durable user assets (saved layouts, templates, global libraries, remembered identity) instead.
 
-## Before Starting (Settle 3 Inputs Once)
+## Before Starting (Pick Track + Settle Missing Inputs Once)
 
-Ask only what is missing and materially changes the result:
-1. **Target runtime:** Default to standalone Cloudflare Workers + D1 + R2 + Cron (or the user's explicit target stack).
-2. **Auth model:** Self-contained session auth (PBKDF2 + optional OAuth + TOTP 2FA) vs. external IdP.
-3. **Data path:** Seeded/replicated from existing recipes or imports + JSON export/import utility, vs. live migration.
+Auto-detect the starting track from the repository and ask only what is missing and materially changes the result:
+
+1. **Starting Track:**
+   - **Track A: Escape and Rebuild.** Use for slow or locked-in apps built on Base44, Lovable, Bolt, Replit, Bubble, or other proprietary app builders.
+   - **Track B: Cut Bloat In-Place.** Use for apps already running on an owned stack (Next.js, Supabase, Postgres, Rails, Django, Cloudflare, Stripe, Vercel, or similar) that accumulated dead packages, god-files, or UI sprawl.
+2. **If Track A (Escape and Rebuild), settle 3 migration inputs:**
+   - **Target runtime:** Default to standalone Cloudflare Workers + D1 + R2 + Cron (or the user's explicit target stack).
+   - **Auth model:** Self-contained session auth (PBKDF2 + optional OAuth + TOTP 2FA) vs. external IdP.
+   - **Data path:** Seeded/replicated from existing recipes or imports + JSON export/import utility, vs. live migration.
+3. **If Track B (Cut Bloat In-Place), settle 3 scope inputs:**
+   - **Stack lock:** Confirm the existing runtime, database, auth, and billing stack stay intact (no greenfield rewrite).
+   - **Live boundaries:** Flag any unpriced AI/compute routes, unapplied migrations, or live health gaps to verify before redesigning.
+   - **Delivery shape:** Single branch vs. stacked PRs (recommended for live production repos).
 
 ---
 
@@ -42,7 +51,11 @@ Inspect Screen #1 and the primary workflow as a cold, impatient stranger with 4 
 
 ---
 
-## Stage 1: Extract and Accelerate (Platform Freedom + Speed)
+## Stage 1: Platform Freedom or In-Place Cleanup (Pick One Track)
+
+Run **Track A** or **Track B** based on the repo. Both tracks converge at Stage 2 with fast loads, zero dead bloat, and automated security boundaries.
+
+### Track A: Extract and Accelerate (Escape Platform Lock-In)
 
 Goal: zero vendor lock-in, sub-second page loads, and automated security boundaries.
 
@@ -52,6 +65,17 @@ Goal: zero vendor lock-in, sub-second page loads, and automated security boundar
 4. **Compile hot read paths on publish.** For public/high-read artifacts (forms, pages, menus), compile immutable snapshots on publish with edge `Cache-Control` headers and version rollback.
 5. **Lock down every server endpoint.** Add a static audit test (like `access.test.mjs`) proving every server function or API route outside an explicit `PUBLIC` allowlist requires authentication and record-level ownership checks.
 6. **Replace platform timers with native Cron.** Move scheduled reminders, retries, and sweeps into Worker `scheduled` handlers.
+
+### Track B: Cut Bloat and Harden In-Place (Owned Codebase)
+
+Goal: strip accumulated bloat and monolith drag without rewriting a working production stack.
+
+1. **Keep the working engine intact.** Preserve the owned framework, database, auth provider, billing rules, and passing domain tests. Never replace a healthy stack just to start fresh.
+2. **Cut dead code and dependency bloat.** Audit `package.json` and `src/` to remove unused dependencies, orphan routes, stale feature flags, dead scripts, and duplicate helper/UI components.
+3. **Split god-file monoliths.** Break oversized 800+ line pages, wizards, or controllers into focused feature components and pure testable domain modules while keeping external contracts green.
+4. **Eliminate query, payload, and bundle drag.** Combine N+1 queries, strip duplicated client payloads (such as repeated full-size images or redundant fetches), and trim heavy client-side imports.
+5. **Lock down every endpoint and flag unguarded edges.** Add or expand a static auth and ownership audit test covering every API route outside an explicit `PUBLIC` allowlist, and surface unpriced AI/compute calls or missing rate limits.
+6. **Verify live production and schema parity.** Confirm health checks, environment variables, and database migrations match what production actually runs before changing the UI.
 
 ---
 
@@ -102,19 +126,27 @@ Goal: kill blank states, start users above 0%, and close broken operational loop
 
 ---
 
-## Stage 5: Mobile Design-Engineering Pass
+## Stage 5: Desktop and Mobile Design-Engineering Pass (`emil-design-eng`)
 
-Run a full mobile design-engineering audit (reporting results in a `| Before | After | Why |` table) and fix every item:
+Run the full desktop and mobile audit using `emil-design-eng` (reporting results in a `| Before | After | Why |` table) and fix every item:
 
-1. **Kill iOS Safari input auto-zoom:** Force `font-size: 16px` on `input, select, textarea` under `768px`, add `viewport-fit=cover`, and set `touch-action: manipulation` on interactive controls.
-2. **Gate hover and add press feedback:** Wrap `:hover` rules in `@media (hover: hover) and (pointer: fine)` and add `:active { transform: scale(0.97) }` with `140-160ms cubic-bezier(0.23, 1, 0.32, 1)`.
-3. **Touch-native canvas gestures:** Set `touch-action: none` on interactive canvases, track active `pointerId` for multi-touch protection, support two-finger pinch-to-zoom, and use `12px` touch tap slop so finger taps never misfire as drags.
-4. **Responsive mobile patterns:** Swap wide tables for touch-friendly mobile cards (`md:hidden`), turn split panes into true tap-to-open drill-downs with a Back bar, scope sub-headers so they never collide with the mobile top bar, disable HTML5 `draggable` on coarse pointers, and add a velocity swipe-to-dismiss mobile drawer (`velocity > 0.11`).
-5. **Respect `prefers-reduced-motion`** by preserving opacity/color feedback while removing position/scale motion.
+### Desktop Interaction Craft
+1. **Kill `transition: all` and slow UI timings:** Replace generic `transition-all` and durations over `300ms` with explicit `transform`, `opacity`, or color/shadow transitions (`150-200ms` enter, `100-150ms` faster exit) using `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`.
+2. **Origin-aware overlays and `scale >= 0.95` floor:** Anchor popovers, dropdowns, and selects to their trigger (`transform-origin: var(--radix-popper-transform-origin)` or `var(--transform-origin)`), keep centered modals on `origin-center`, and never animate from `scale(0)`.
+3. **Zero animation on 100+/day keyboard actions:** Keep `Cmd+K` quick jump, plain-English command bars, and `j`/`k` queue focus completely instant.
+4. **Instant adjacent tooltips:** Configure a shared `TooltipProvider` with an initial hover delay (`~350ms`) plus instant skip-delay (`~250ms`) and `0ms` transition on `instant-open` so scrubbing across toolbar icons feels immediate.
+5. **Interruptible transitions:** Prefer CSS transitions over restart-from-zero keyframes on rapidly toggled controls, drawers, and toasts.
+
+### Mobile Touch Ergonomics
+6. **Kill iOS Safari input auto-zoom:** Force `font-size: 16px` on `input, select, textarea` under `768px`, add `viewport-fit=cover`, and set `touch-action: manipulation` on interactive controls.
+7. **Gate hover and add press feedback:** Wrap `:hover` rules in `@media (hover: hover) and (pointer: fine)` and add `:active { transform: scale(0.97) }` with `140-160ms cubic-bezier(0.23, 1, 0.32, 1)`.
+8. **Touch-native canvas gestures:** Set `touch-action: none` on interactive canvases, track active `pointerId` for multi-touch protection, support two-finger pinch-to-zoom, and use `12px` touch tap slop so finger taps never misfire as drags.
+9. **Responsive mobile patterns:** Swap wide tables for touch-friendly mobile cards (`md:hidden`), turn split panes into true tap-to-open drill-downs with a Back bar, scope sub-headers so they never collide with the mobile top bar, disable HTML5 `draggable` on coarse pointers, and add a velocity swipe-to-dismiss mobile drawer (`velocity > 0.11`).
+10. **Respect `prefers-reduced-motion`** on both desktop and mobile by preserving opacity/color feedback while removing position/scale motion.
 
 ---
 
-## Stage 6: Onboarding, Support, and Collaborator Diff
+## Stage 6: Onboarding, Support, and Collaborator Diff (`cutthetells` + `kyleizer`)
 
 Goal: ship documentation inside the app and in Git that reads like a helpful human wrote it.
 
@@ -126,7 +158,7 @@ Goal: ship documentation inside the app and in Git that reads like a helpful hum
    - `docs/HOW_TO_GUIDE.md`
    - `docs/WHATS_CHANGED.md` (crediting the original author's preserved work and pairing every change with its practical Why)
    - Updated `README.md` linking both docs.
-3. **Prose quality gate (mandatory):** Run all four passes of `cutthetells` (`cutthetells_scan.py scan <file>`, judged rewrite, `cutthetells_scan.py compare <original> <revised>`, and reader review; pass `--ban-emdash` when your house style bans em dashes) across every doc and help file before shipping.
+3. **Prose quality gate (mandatory):** Run all four passes of `cutthetells` (`cutthetells_scan.py scan <file> --ban-emdash`, judged rewrite, `cutthetells_scan.py compare <original> <revised>`, and reader review) across every doc and help file until clean. Zero em dashes, zero AI tells, short plain sentences.
 
 ---
 
