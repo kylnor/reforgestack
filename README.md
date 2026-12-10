@@ -32,7 +32,7 @@ Drop [`llms-full.txt`](./llms-full.txt) straight into your assistant or project 
 | **2. 4-Slot Cut List** | List every competing click per screen and cut until one clear next step wins. Collapse bloated tabs into 3 clear verbs, merge duplicate libraries, and add `Cmd+K` and Undo/Redo. |
 | **3. Visual Flowcharts** | Turn hidden conditional logic and workflows into movable-box canvases with drag-to-wire connectors, inline `+` adds, simulation tracing, and a screenshot-worthy Plain-English Flight Check. |
 | **4. Blank Page Kill** | Replace empty screens with starter recipes and 1-click clones. Add plain-English commands, local identity memory, Request Changes loops, Live Status Trackers, and outgoing webhooks. |
-| **5. Mobile Touch Polish** | Force `16px` mobile inputs (kills iOS auto-zoom), gate `:hover` to fine pointers, add tactile `:active` scale, touch-native pinch-zoom canvases with `12px` tap slop, swipe drawers, and mobile drill-downs. |
+| **5. Mobile Touch Polish** | Force `16px` mobile inputs (kills iOS auto-zoom), gate `:hover` to fine pointers, add tactile `:active` scale, touch-native pinch-zoom canvases with `12px` tap threshold, swipe drawers, and mobile drill-downs. |
 | **6. Guides & Collaborator Diff** | Ship an in-app Help, Onboarding (starting above 0%), and Support hub plus Git-ready `HOW_TO_GUIDE.md` and `WHATS_CHANGED.md` pairing every change with its Why, run through `cutthetells`. |
 | **7. Verify & Handoff** | Run unit tests, security audits, zero-error lint, fast production build, persistent preview, and a clean private Git handoff with zero leaked secrets. |
 
